@@ -12,6 +12,14 @@ Windows tray application that keeps SSH SOCKS5 tunnels alive with auto-reconnect
 - Config saved to `myloop.json` next to the script
 - `customtkinter` auto-installed on first run if missing
 
+## Screenshots
+
+![Context menu](screenshots/context_menu.png)
+
+![Log window](screenshots/log_windows.png)
+
+![Settings window](screenshots/settings_windows.png)
+
 ## Requirements
 
 - Windows 10+
