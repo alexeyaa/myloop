@@ -411,9 +411,20 @@ class LogWindow:
         self._win.geometry("860x500")
         self._win.protocol("WM_DELETE_WINDOW", self._on_close)
 
+        toolbar = ctk.CTkFrame(self._win, fg_color="transparent")
+        toolbar.pack(fill="x", padx=8, pady=(8, 0))
+        self._wrap_var = ctk.StringVar(value="none")
+        wrap_btn = ctk.CTkCheckBox(
+            toolbar, text="Перенос строк",
+            variable=self._wrap_var, onvalue="word", offvalue="none",
+            command=self._toggle_wrap,
+        )
+        wrap_btn.pack(side="left")
+
         tb = ctk.CTkTextbox(self._win, font=("Consolas", 11), wrap="none", activate_scrollbars=True)
-        tb.pack(fill="both", expand=True, padx=8, pady=8)
+        tb.pack(fill="both", expand=True, padx=8, pady=(4, 8))
         tb.configure(state="disabled")
+        self._tb = tb
 
         self._text = tb._textbox
         self._text.tag_config("ok",    foreground="#4ec94e")
@@ -425,6 +436,9 @@ class LogWindow:
         self._last_len = 0
         self._flush_all()
         self._poll()
+
+    def _toggle_wrap(self):
+        self._tb.configure(wrap=self._wrap_var.get())
 
     def notify(self):
         self._pending.set()
